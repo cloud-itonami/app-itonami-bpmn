@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-bpmn-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiBpmn",
+  "ontologySha256": "b98903744aaf2dfc0224fee502e8e89ed657a2a4af83e89720bf90c6e165cbc4",
+  "ontologyMetadataSha256": "01ed99ebf8419f7ffa5ee6aeb50326e2a044d6836de86aa33ad199268622f6e9",
+  "sdkTreeSha256": "53f33967fa33fa625b3eee7fd157050047c6c21c8f6e2a0b24fef336282462bf",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "3a0943db78787a8b8e602bc91abb2ad78b8eec466072be6e020876e7c0454f84"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "05d527ce03cb05e80402ce47380be97021d0445b6c96c3bdd64639298f257035"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "1b16d395c727364796a6d3ce6612138e5ee1a8bf091762b56153479a77c40e08"
+    },
+    {
+      "path": "sdk/ontology/actions/compileKotobaModel.ts",
+      "sha256": "aedcb9d608ba554f79512c3137721acbbff41034d48b1b9cf5807b112f2f68a6"
+    },
+    {
+      "path": "sdk/ontology/actions/completeProcessInstance.ts",
+      "sha256": "779c7cd214ea220ac68b9514ed2a067e7c1b84459ff56c8fe5e66db85078b849"
+    },
+    {
+      "path": "sdk/ontology/actions/publishProcessDefinition.ts",
+      "sha256": "f62fee7745d6225ed8e5ae3db9eccef1796dae8bd1125182e1cf3236ff3c52ab"
+    },
+    {
+      "path": "sdk/ontology/actions/publishWasmArtifact.ts",
+      "sha256": "f47fffef0a1c883a13e134178ff3897d3a94b4e0cb5df07589c31225aa595450"
+    },
+    {
+      "path": "sdk/ontology/actions/startProcessInstance.ts",
+      "sha256": "fd118e149f5aa1f3398936286c1058324a515c797d2181947389e952e4662219"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "a05ef8fd388ef13329e889b0b203e424e2df6484ae51fc666634dd9b64771cc1"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "3665481d6db6aec1debb8f86ef955ba5a6a94ce21207fa16b52884aff4802aa9"
+    },
+    {
+      "path": "sdk/ontology/objects/BpmnActivityLogEntry.ts",
+      "sha256": "4aa955999260fb185da5e1788c3cb0167ea03ba00580b40fe7eb0e1f045d70a8"
+    },
+    {
+      "path": "sdk/ontology/objects/BpmnProcessDefinition.ts",
+      "sha256": "dbd62243eee4d3dafea50eb5923d64b3cfd2438268be3af90ec98a3eeb0d0cc9"
+    },
+    {
+      "path": "sdk/ontology/objects/BpmnProcessInstance.ts",
+      "sha256": "b3ab4652d5012fec96edd98c0718f715f8e76df89067dab53807883dfd9a544c"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaActivityDefinition.ts",
+      "sha256": "44867f878dadc3b785d9ba265249b099598363be42820212e3a8b39f25b45875"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaProcessModel.ts",
+      "sha256": "cc1aaf9525773a3f050eb80deb9a7d07055f8083c82a11ec0463f5d8e53237a0"
+    },
+    {
+      "path": "sdk/ontology/objects/WasmEngineArtifact.ts",
+      "sha256": "e3e54abd69eb68f4b001ac6da01677748103ba4e78df374bab06e9328f5f5d52"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
