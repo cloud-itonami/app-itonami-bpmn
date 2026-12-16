@@ -2,7 +2,7 @@
   "actionTypes": {
     "compile-kotoba-model": {
       "apiName": "compile-kotoba-model",
-      "description": "Compiles a Kotoba S-form process model to WASM, updating compiledAt and setting isCompiled to true.",
+      "description": "Compiles a Kotoba S-form process model, updating compiledAt, compilationDigest, and isValidated status.",
       "displayName": "Compile Kotoba Model",
       "operations": [
         {
@@ -11,13 +11,22 @@
         }
       ],
       "parameters": {
-        "activityCount": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "ActivityCount",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "compilationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CompilationDigest",
+          "required": false,
           "typeClasses": []
         },
         "compiledAt": {
@@ -26,7 +35,7 @@
           },
           "description": "",
           "displayName": "CompiledAt",
-          "required": false,
+          "required": true,
           "typeClasses": []
         },
         "createdAt": {
@@ -118,12 +127,12 @@
             }
           }
         },
-        "isCompiled": {
+        "isValidated": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsCompiled",
+          "displayName": "IsValidated",
           "required": false,
           "typeClasses": []
         },
@@ -136,13 +145,31 @@
           "required": true,
           "typeClasses": []
         },
-        "sourceProcessId": {
+        "modelVersion": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceProcessId",
+          "displayName": "ModelVersion",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -169,7 +196,7 @@
     },
     "complete-process-instance": {
       "apiName": "complete-process-instance",
-      "description": "Marks a running process instance as completed, setting completedAt and instanceState to 'completed'.",
+      "description": "Marks a running process instance as completed, setting isCompleted to true and recording completedAt.",
       "displayName": "Complete Process Instance",
       "operations": [
         {
@@ -178,6 +205,24 @@
         }
       ],
       "parameters": {
+        "activityCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ActivityCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -276,21 +321,30 @@
             }
           }
         },
-        "instanceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InstanceId",
-          "required": true,
-          "typeClasses": []
-        },
         "instanceState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "InstanceState",
+          "required": true,
+          "typeClasses": []
+        },
+        "isCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -303,21 +357,21 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "startedBy": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StartedBy",
           "required": true,
           "typeClasses": []
         },
@@ -345,7 +399,7 @@
     },
     "publish-process-definition": {
       "apiName": "publish-process-definition",
-      "description": "Publishes a new BPMN 2.0 process definition to the AT Protocol registry (collection com.etzhayyim.bpmn.process) and sets isActive to true.",
+      "description": "Publishes a BPMN process definition to the registry, setting isPublished to true and recording the publishedAt timestamp.",
       "displayName": "Publish Process Definition",
       "operations": [
         {
@@ -354,6 +408,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,12 +506,21 @@
             }
           }
         },
-        "isActive": {
+        "isPublished": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "IsActive",
+          "displayName": "IsPublished",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -479,6 +551,24 @@
           "required": true,
           "typeClasses": []
         },
+        "publishedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "PublishedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -496,15 +586,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "xmlBlobUri": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "XmlBlobUri",
-          "required": false,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.publish-process-definition",
@@ -512,7 +593,7 @@
     },
     "publish-wasm-artifact": {
       "apiName": "publish-wasm-artifact",
-      "description": "Publishes a compiled WASM artifact to the registry, recording provenance and publication metadata and setting isPublished to true.",
+      "description": "Publishes a compiled WASM engine artifact to the registry, setting isPublished to true and recording the publication digest.",
       "displayName": "Publish WASM Artifact",
       "operations": [
         {
@@ -521,12 +602,39 @@
         }
       ],
       "parameters": {
-        "artifactUri": {
+        "artifactDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactUri",
+          "displayName": "ArtifactDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "artifactSizeBytes": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ArtifactSizeBytes",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "compiledAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompiledAt",
           "required": true,
           "typeClasses": []
         },
@@ -628,40 +736,40 @@
           "required": false,
           "typeClasses": []
         },
-        "provenanceEdnUri": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ProvenanceEdnUri",
-          "required": true,
-          "typeClasses": []
-        },
-        "publicationEdnUri": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PublicationEdnUri",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "publishedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "PublishedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "sourceModelId": {
+        "publicationDigest": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SourceModelId",
-          "required": true,
+          "displayName": "PublicationDigest",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceProvenanceDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceProvenanceDigest",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -688,7 +796,7 @@
     },
     "start-process-instance": {
       "apiName": "start-process-instance",
-      "description": "Starts a new process instance from an active process definition, recording the startedBy actor and startedAt timestamp.",
+      "description": "Creates a new process instance from a published process definition, initializing state to STARTED and recording startedAt.",
       "displayName": "Start Process Instance",
       "operations": [
         {
@@ -697,6 +805,24 @@
         }
       ],
       "parameters": {
+        "activityCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "ActivityCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "completedAt": {
           "dataType": {
             "type": "timestamp"
@@ -795,21 +921,30 @@
             }
           }
         },
-        "instanceId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "InstanceId",
-          "required": true,
-          "typeClasses": []
-        },
         "instanceState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
           "displayName": "InstanceState",
+          "required": true,
+          "typeClasses": []
+        },
+        "isCompleted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsCompleted",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -822,21 +957,21 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "startedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
           "displayName": "StartedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "startedBy": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "StartedBy",
           "required": true,
           "typeClasses": []
         },
@@ -865,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-bpmn under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BpmnActivityLogEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -984,11 +1111,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "instance",
-          "cardinality": "ONE",
-          "displayName": "instance",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BpmnProcessInstance.process-instance-has-activity-logs.BpmnActivityLogEntry",
+          "apiName": "activityLogEntries",
+          "cardinality": "MANY",
+          "displayName": "activityLogEntries",
+          "linkTypeRid": "ri.BpmnActivityLogEntry.activity-log-belongs-to-instance.BpmnProcessInstance",
           "objectTypeApiName": "BpmnProcessInstance",
           "status": "ACTIVE"
         }
@@ -997,7 +1123,7 @@
         "aliases": [],
         "apiName": "BpmnActivityLogEntry",
         "datasources": [],
-        "description": "A single event log entry recording the execution of one activity within a process instance, stored in collection com.etzhayyim.bpmn.activityLog.",
+        "description": "A single event log entry recording the execution of one activity within a process instance.",
         "displayName": "BPMN Activity Log Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1019,24 +1145,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "activityState": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ActivityState",
-            "rid": "ri.BpmnActivityLogEntry.activityState",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "activityType": {
             "dataType": {
               "type": "string"
             },
             "displayName": "ActivityType",
             "rid": "ri.BpmnActivityLogEntry.activityType",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BpmnActivityLogEntry.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1079,6 +1205,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "eventTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EventTimestamp",
+            "rid": "ri.BpmnActivityLogEntry.eventTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1103,24 +1241,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "occurredAt": {
+          "isError": {
             "dataType": {
-              "type": "timestamp"
+              "type": "boolean"
             },
-            "displayName": "OccurredAt",
-            "rid": "ri.BpmnActivityLogEntry.occurredAt",
+            "displayName": "IsError",
+            "rid": "ri.BpmnActivityLogEntry.isError",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadJson": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PayloadJson",
-            "rid": "ri.BpmnActivityLogEntry.payloadJson",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BpmnActivityLogEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "payloadDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PayloadDigest",
+            "rid": "ri.BpmnActivityLogEntry.payloadDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "processInstanceId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ProcessInstanceId",
+            "rid": "ri.BpmnActivityLogEntry.processInstanceId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BpmnActivityLogEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1161,7 +1335,7 @@
     "BpmnProcessDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1170,19 +1344,38 @@
       },
       "linkTypes": [
         {
-          "apiName": "instances",
-          "cardinality": "MANY",
-          "displayName": "instances",
-          "linkTypeRid": "ri.BpmnProcessDefinition.process-definition-has-instances.BpmnProcessInstance",
+          "apiName": "originatingDefinition",
+          "cardinality": "ONE",
+          "displayName": "originatingDefinition",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BpmnProcessInstance.process-instance-belongs-to-definition.BpmnProcessDefinition",
           "objectTypeApiName": "BpmnProcessInstance",
           "status": "ACTIVE"
         },
         {
-          "apiName": "kotobaModels",
+          "apiName": "validatedByModels",
           "cardinality": "MANY",
-          "displayName": "kotobaModels",
-          "linkTypeRid": "ri.BpmnProcessDefinition.process-definition-has-kotoba-model.KotobaProcessModel",
+          "displayName": "validatedByModels",
+          "linkTypeRid": "ri.BpmnProcessDefinition.process-definition-validated-by-model.KotobaProcessModel",
           "objectTypeApiName": "KotobaProcessModel",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.bpmn-process-plane-to-repository-anchor.BpmnProcessDefinition",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.bpmn-process-plane-to-canonical-parent.BpmnProcessDefinition",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1190,7 +1383,7 @@
         "aliases": [],
         "apiName": "BpmnProcessDefinition",
         "datasources": [],
-        "description": "A BPMN 2.0 process definition stored as an AT Protocol record in collection com.etzhayyim.bpmn.process.",
+        "description": "A BPMN 2.0 process definition registered in the process plane, containing the abstract workflow model before instantiation.",
         "displayName": "BPMN Process Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1200,6 +1393,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BpmnProcessDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1260,12 +1465,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isPublished": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.BpmnProcessDefinition.isActive",
+            "displayName": "IsPublished",
+            "rid": "ri.BpmnProcessDefinition.isPublished",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BpmnProcessDefinition.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1308,6 +1525,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "publishedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "PublishedAt",
+            "rid": "ri.BpmnProcessDefinition.publishedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BpmnProcessDefinition.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1331,18 +1572,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "xmlBlobUri": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "XmlBlobUri",
-            "rid": "ri.BpmnProcessDefinition.xmlBlobUri",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.BpmnProcessDefinition",
@@ -1354,7 +1583,7 @@
     "BpmnProcessInstance": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1363,19 +1592,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "definition",
-          "cardinality": "ONE",
-          "displayName": "definition",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BpmnProcessDefinition.process-definition-has-instances.BpmnProcessInstance",
+          "apiName": "processInstances",
+          "cardinality": "MANY",
+          "displayName": "processInstances",
+          "linkTypeRid": "ri.BpmnProcessInstance.process-instance-belongs-to-definition.BpmnProcessDefinition",
           "objectTypeApiName": "BpmnProcessDefinition",
           "status": "ACTIVE"
         },
         {
-          "apiName": "activityLogs",
-          "cardinality": "MANY",
-          "displayName": "activityLogs",
-          "linkTypeRid": "ri.BpmnProcessInstance.process-instance-has-activity-logs.BpmnActivityLogEntry",
+          "apiName": "parentInstance",
+          "cardinality": "ONE",
+          "displayName": "parentInstance",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BpmnActivityLogEntry.activity-log-belongs-to-instance.BpmnProcessInstance",
           "objectTypeApiName": "BpmnActivityLogEntry",
           "status": "ACTIVE"
         }
@@ -1384,7 +1613,7 @@
         "aliases": [],
         "apiName": "BpmnProcessInstance",
         "datasources": [],
-        "description": "A running or completed instance started from a BPMN process definition, stored as an AT Protocol record in collection com.etzhayyim.bpmn.instance.",
+        "description": "A running or completed instance of a BPMN process definition, tracking execution state and lifecycle.",
         "displayName": "BPMN Process Instance",
         "icon": {
           "color": "#2D72D2",
@@ -1394,6 +1623,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "activityCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ActivityCount",
+            "rid": "ri.BpmnProcessInstance.activityCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BpmnProcessInstance.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "completedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1466,24 +1719,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "instanceId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "InstanceId",
-            "rid": "ri.BpmnProcessInstance.instanceId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "instanceState": {
             "dataType": {
               "type": "string"
             },
             "displayName": "InstanceState",
             "rid": "ri.BpmnProcessInstance.instanceState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isCompleted": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsCompleted",
+            "rid": "ri.BpmnProcessInstance.isCompleted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BpmnProcessInstance.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1502,24 +1767,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "StartedAt",
-            "rid": "ri.BpmnProcessInstance.startedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BpmnProcessInstance.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "startedBy": {
+          "startedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "StartedBy",
-            "rid": "ri.BpmnProcessInstance.startedBy",
+            "displayName": "StartedAt",
+            "rid": "ri.BpmnProcessInstance.startedAt",
             "status": {
               "type": "active"
             },
@@ -1560,7 +1825,7 @@
     "KotobaActivityDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1569,11 +1834,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "parentModel",
-          "cardinality": "ONE",
-          "displayName": "parentModel",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaProcessModel.kotoba-model-has-activity-definitions.KotobaActivityDefinition",
+          "apiName": "activityDefinitions",
+          "cardinality": "MANY",
+          "displayName": "activityDefinitions",
+          "linkTypeRid": "ri.KotobaActivityDefinition.activity-definition-belongs-to-model.KotobaProcessModel",
           "objectTypeApiName": "KotobaProcessModel",
           "status": "ACTIVE"
         }
@@ -1582,7 +1846,7 @@
         "aliases": [],
         "apiName": "KotobaActivityDefinition",
         "datasources": [],
-        "description": "A Kotoba S-form activity definition representing a single executable step within a Kotoba process model (kotoba/src/activity.ts).",
+        "description": "A Kotoba S-form activity definition that maps to a BPMN activity within a process model.",
         "displayName": "Kotoba Activity Definition",
         "icon": {
           "color": "#2D72D2",
@@ -1610,6 +1874,18 @@
             },
             "displayName": "ActivityName",
             "rid": "ri.KotobaActivityDefinition.activityName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaActivityDefinition.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1676,36 +1952,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inputSchema": {
+          "inputSchemaDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "InputSchema",
-            "rid": "ri.KotobaActivityDefinition.inputSchema",
+            "displayName": "InputSchemaDigest",
+            "rid": "ri.KotobaActivityDefinition.inputSchemaDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "outputSchema": {
+          "isAsync": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "OutputSchema",
-            "rid": "ri.KotobaActivityDefinition.outputSchema",
+            "displayName": "IsAsync",
+            "rid": "ri.KotobaActivityDefinition.isAsync",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "timeoutMs": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "TimeoutMs",
-            "rid": "ri.KotobaActivityDefinition.timeoutMs",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaActivityDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "outputSchemaDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OutputSchemaDigest",
+            "rid": "ri.KotobaActivityDefinition.outputSchemaDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaActivityDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1746,7 +2046,7 @@
     "KotobaProcessModel": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1755,28 +2055,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceDefinition",
+          "apiName": "parentModel",
           "cardinality": "ONE",
-          "displayName": "sourceDefinition",
+          "displayName": "parentModel",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BpmnProcessDefinition.process-definition-has-kotoba-model.KotobaProcessModel",
-          "objectTypeApiName": "BpmnProcessDefinition",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "activityDefinitions",
-          "cardinality": "MANY",
-          "displayName": "activityDefinitions",
-          "linkTypeRid": "ri.KotobaProcessModel.kotoba-model-has-activity-definitions.KotobaActivityDefinition",
+          "linkTypeRid": "ri.KotobaActivityDefinition.activity-definition-belongs-to-model.KotobaProcessModel",
           "objectTypeApiName": "KotobaActivityDefinition",
           "status": "ACTIVE"
         },
         {
-          "apiName": "wasmArtifacts",
-          "cardinality": "MANY",
-          "displayName": "wasmArtifacts",
-          "linkTypeRid": "ri.KotobaProcessModel.kotoba-model-compiled-to-wasm.WasmEngineArtifact",
+          "apiName": "sourceModel",
+          "cardinality": "ONE",
+          "displayName": "sourceModel",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.WasmEngineArtifact.wasm-artifact-compiled-from-model.KotobaProcessModel",
           "objectTypeApiName": "WasmEngineArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "validatingModel",
+          "cardinality": "ONE",
+          "displayName": "validatingModel",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BpmnProcessDefinition.process-definition-validated-by-model.KotobaProcessModel",
+          "objectTypeApiName": "BpmnProcessDefinition",
           "status": "ACTIVE"
         }
       ],
@@ -1784,7 +2086,7 @@
         "aliases": [],
         "apiName": "KotobaProcessModel",
         "datasources": [],
-        "description": "A Kotoba S-form process model definition that maps BPMN semantics onto the Kotoba activity/process type system (kotoba/src/process.ts).",
+        "description": "A Kotoba S-form process model definition used to compile and validate BPMN workflows through the Kotoba type system.",
         "displayName": "Kotoba Process Model",
         "icon": {
           "color": "#2D72D2",
@@ -1794,12 +2096,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "activityCount": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "ActivityCount",
-            "rid": "ri.KotobaProcessModel.activityCount",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaProcessModel.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compilationDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CompilationDigest",
+            "rid": "ri.KotobaProcessModel.compilationDigest",
             "status": {
               "type": "active"
             },
@@ -1878,12 +2192,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isCompiled": {
+          "isValidated": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsCompiled",
-            "rid": "ri.KotobaProcessModel.isCompiled",
+            "displayName": "IsValidated",
+            "rid": "ri.KotobaProcessModel.isValidated",
             "status": {
               "type": "active"
             },
@@ -1902,12 +2216,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceProcessId": {
+          "modelVersion": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceProcessId",
-            "rid": "ri.KotobaProcessModel.sourceProcessId",
+            "displayName": "ModelVersion",
+            "rid": "ri.KotobaProcessModel.modelVersion",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaProcessModel.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaProcessModel.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1948,7 +2286,7 @@
     "WasmEngineArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1957,11 +2295,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceModel",
-          "cardinality": "ONE",
-          "displayName": "sourceModel",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaProcessModel.kotoba-model-compiled-to-wasm.WasmEngineArtifact",
+          "apiName": "compiledArtifacts",
+          "cardinality": "MANY",
+          "displayName": "compiledArtifacts",
+          "linkTypeRid": "ri.WasmEngineArtifact.wasm-artifact-compiled-from-model.KotobaProcessModel",
           "objectTypeApiName": "KotobaProcessModel",
           "status": "ACTIVE"
         }
@@ -1970,7 +2307,7 @@
         "aliases": [],
         "apiName": "WasmEngineArtifact",
         "datasources": [],
-        "description": "A compiled WebAssembly artifact (bpmn_process.wasm) produced from a Kotoba process model, with provenance and publication metadata.",
+        "description": "A compiled WebAssembly artifact produced from the BPMN process engine, used for execution in the appview plane.",
         "displayName": "WASM Engine Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1980,12 +2317,48 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactUri": {
+          "artifactDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactUri",
-            "rid": "ri.WasmEngineArtifact.artifactUri",
+            "displayName": "ArtifactDigest",
+            "rid": "ri.WasmEngineArtifact.artifactDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "artifactSizeBytes": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "ArtifactSizeBytes",
+            "rid": "ri.WasmEngineArtifact.artifactSizeBytes",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WasmEngineArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "compiledAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompiledAt",
+            "rid": "ri.WasmEngineArtifact.compiledAt",
             "status": {
               "type": "active"
             },
@@ -2064,48 +2437,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "provenanceEdnUri": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ProvenanceEdnUri",
-            "rid": "ri.WasmEngineArtifact.provenanceEdnUri",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WasmEngineArtifact.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publicationEdnUri": {
+          "publicationDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PublicationEdnUri",
-            "rid": "ri.WasmEngineArtifact.publicationEdnUri",
+            "displayName": "PublicationDigest",
+            "rid": "ri.WasmEngineArtifact.publicationDigest",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "publishedAt": {
+          "repositoryAnchorId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "PublishedAt",
-            "rid": "ri.WasmEngineArtifact.publishedAt",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WasmEngineArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceModelId": {
+          "sourceProvenanceDigest": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceModelId",
-            "rid": "ri.WasmEngineArtifact.sourceModelId",
+            "displayName": "SourceProvenanceDigest",
+            "rid": "ri.WasmEngineArtifact.sourceProvenanceDigest",
             "status": {
               "type": "active"
             },
@@ -2142,54 +2515,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "bpmnProcessPlaneGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "bpmnProcessPlaneGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.bpmn-process-plane-to-repository-anchor.BpmnProcessDefinition",
+          "objectTypeApiName": "BpmnProcessDefinition",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "bpmnProcessPlaneDomainItems",
+          "cardinality": "MANY",
+          "displayName": "bpmnProcessPlaneDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.bpmn-process-plane-to-canonical-parent.BpmnProcessDefinition",
+          "objectTypeApiName": "BpmnProcessDefinition",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiBpmn",
-    "description": "A domain ontology for the BPMN 2.0 process plane: process definitions, started instances, per-activity event logs, and the Kotoba S-form activity/process model that governs them.",
+    "description": "Governed ontology for BPMN 2.0 process definitions, running instances, activity logs, Kotoba process models, and WASM engine artifacts within the etzhayyim BPMN plane.",
     "displayName": "BPMN Process Plane Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-bpmn-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

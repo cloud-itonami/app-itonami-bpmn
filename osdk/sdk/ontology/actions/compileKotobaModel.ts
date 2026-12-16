@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace compileKotobaModel {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    activityCount: {
-      displayName: 'ActivityCount';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
-      type: 'integer';
+      nullable: true;
+      type: 'string';
+    };
+    compilationDigest: {
+      displayName: 'CompilationDigest';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     compiledAt: {
       displayName: 'CompiledAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
     createdAt: {
@@ -53,8 +59,8 @@ export namespace compileKotobaModel {
       nullable: false;
       type: 'string';
     };
-    isCompiled: {
-      displayName: 'IsCompiled';
+    isValidated: {
+      displayName: 'IsValidated';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
@@ -65,10 +71,22 @@ export namespace compileKotobaModel {
       nullable: false;
       type: 'string';
     };
-    sourceProcessId: {
-      displayName: 'SourceProcessId';
+    modelVersion: {
+      displayName: 'ModelVersion';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -86,12 +104,14 @@ export namespace compileKotobaModel {
   };
 
   /**
-   * Compiles a Kotoba S-form process model to WASM, updating compiledAt and setting isCompiled to true.
+   * Compiles a Kotoba S-form process model, updating compiledAt, compilationDigest, and isValidated status.
    */
   export interface Params {
-    readonly activityCount: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly compiledAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly compilationDigest?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly compiledAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -103,11 +123,15 @@ export namespace compileKotobaModel {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isCompiled?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isValidated?: ActionParam.PrimitiveType<'boolean'> | null;
 
     readonly modelName: ActionParam.PrimitiveType<'string'>;
 
-    readonly sourceProcessId: ActionParam.PrimitiveType<'string'>;
+    readonly modelVersion: ActionParam.PrimitiveType<'string'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace compileKotobaModel {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Compiles a Kotoba S-form process model to WASM, updating compiledAt and setting isCompiled to true.
+     * Compiles a Kotoba S-form process model, updating compiledAt, compilationDigest, and isValidated status.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: compileKotobaModel.Params,
@@ -132,29 +156,32 @@ export namespace compileKotobaModel {
 }
 
 /**
- * Compiles a Kotoba S-form process model to WASM, updating compiledAt and setting isCompiled to true.
+ * Compiles a Kotoba S-form process model, updating compiledAt, compilationDigest, and isValidated status.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} activityCount
- * @param {ActionParam.PrimitiveType<"timestamp">} [compiledAt]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} [compilationDigest]
+ * @param {ActionParam.PrimitiveType<"timestamp">} compiledAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isCompiled]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isValidated]
  * @param {ActionParam.PrimitiveType<"string">} modelName
- * @param {ActionParam.PrimitiveType<"string">} sourceProcessId
+ * @param {ActionParam.PrimitiveType<"string">} modelVersion
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface compileKotobaModel extends ActionDefinition<compileKotobaModel.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'compileKotobaModel';
-    description: 'Compiles a Kotoba S-form process model to WASM, updating compiledAt and setting isCompiled to true.';
+    description: 'Compiles a Kotoba S-form process model, updating compiledAt, compilationDigest, and isValidated status.';
     displayName: 'Compile Kotoba Model';
     modifiedEntities: {
       KotobaProcessModel: {

@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-bpmn")
   (:iri-base "https://itonami.cloud/ns/bpmn-process-plane#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :bpmn-process-plane/BpmnProcessDefinition
     (:extends [:kotoba/Resource])
-    (:implements [:bpmn-process-plane/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :bpmn-process-plane/entityId)
-    (:required [:bpmn-process-plane/entityId :bpmn-process-plane/processId :bpmn-process-plane/processName :bpmn-process-plane/processVersion :bpmn-process-plane/xmlBlobUri :bpmn-process-plane/isActive])
-    (:invariant "A process definition must have exactly one active version at any point in time; publishing a new version deactivates the prior active versio")
-    (:meaning "governs the lifecycle of a BPMN process definition from draft through active to deprecated"))
+    (:required [:bpmn-process-plane/entityId :bpmn-process-plane/processId :bpmn-process-plane/processName :bpmn-process-plane/processVersion :bpmn-process-plane/isPublished :bpmn-process-plane/publishedAt])
+    (:invariant "A BpmnProcessDefinition may only be published when its validationDigest is non-empty and its executionMode is VALIDATE_AND_EXECUTE.")
+    (:meaning "Invariant enforcer for BPMN process definition lifecycle"))
 
   (class :bpmn-process-plane/BpmnProcessInstance
     (:extends [:kotoba/Resource])
-    (:implements [:bpmn-process-plane/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :bpmn-process-plane/entityId)
-    (:required [:bpmn-process-plane/entityId :bpmn-process-plane/instanceId :bpmn-process-plane/processDefinitionId :bpmn-process-plane/startedBy :bpmn-process-plane/startedAt :bpmn-process-plane/completedAt :bpmn-process-plane/instanceState])
-    (:invariant "An instance transitions monotonically from running to exactly one terminal state (completed, terminated, or aborted); no terminal state may")
-    (:meaning "governs the runtime state machine of a BPMN process instance"))
+    (:required [:bpmn-process-plane/entityId :bpmn-process-plane/processDefinitionId :bpmn-process-plane/instanceState :bpmn-process-plane/startedAt :bpmn-process-plane/completedAt :bpmn-process-plane/activityCount :bpmn-process-plane/isCompleted])
+    (:invariant "A BpmnProcessInstance may only transition from STARTED to COMPLETED when all associated BpmnActivityLogEntry records have isError set to fal")
+    (:meaning "State machine invariant for process instance transitions"))
 
   (class :bpmn-process-plane/BpmnActivityLogEntry
     (:extends [:kotoba/Resource])
-    (:implements [:bpmn-process-plane/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :bpmn-process-plane/entityId)
-    (:required [:bpmn-process-plane/entityId :bpmn-process-plane/activityId :bpmn-process-plane/activityType :bpmn-process-plane/activityState :bpmn-process-plane/payloadJson :bpmn-process-plane/occurredAt])
-    (:invariant "Activity log entries are append-only and immutable; each entry must reference a valid activityId from the parent process definition and must")
-    (:meaning "governs the append-only event log for activity execution within a process instance"))
+    (:required [:bpmn-process-plane/entityId :bpmn-process-plane/processInstanceId :bpmn-process-plane/activityId :bpmn-process-plane/activityType :bpmn-process-plane/eventTimestamp :bpmn-process-plane/payloadDigest :bpmn-process-plane/isError])
+    (:invariant "A WasmEngineArtifact may only be published when its sourceProvenanceDigest matches the compilationDigest of its linked KotobaProcessModel.")
+    (:meaning "Provenance integrity invariant for WASM artifacts"))
 
   (class :bpmn-process-plane/KotobaProcessModel
     (:extends [:kotoba/Resource])
-    (:implements [:bpmn-process-plane/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :bpmn-process-plane/entityId)
-    (:required [:bpmn-process-plane/entityId :bpmn-process-plane/modelName :bpmn-process-plane/sourceProcessId :bpmn-process-plane/activityCount :bpmn-process-plane/compiledAt :bpmn-process-plane/isCompiled])
-    (:invariant "A Kotoba process model must reference exactly one source BPMN process definition and must not contain activity definitions that lack both in")
-    (:meaning "governs the mapping from BPMN 2.0 semantics to Kotoba S-form activity/process types"))
+    (:required [:bpmn-process-plane/entityId :bpmn-process-plane/modelName :bpmn-process-plane/modelVersion :bpmn-process-plane/compiledAt :bpmn-process-plane/compilationDigest :bpmn-process-plane/isValidated])
+    (:invariant "A KotobaProcessModel may only be linked to a BpmnProcessDefinition when isValidated is true and compilationDigest is non-empty.")
+    (:meaning "Validation gate invariant for Kotoba process models"))
 
   (class :bpmn-process-plane/KotobaActivityDefinition
     (:extends [:kotoba/Resource])
-    (:implements [:bpmn-process-plane/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :bpmn-process-plane/entityId)
-    (:required [:bpmn-process-plane/entityId :bpmn-process-plane/activityName :bpmn-process-plane/activityKind :bpmn-process-plane/inputSchema :bpmn-process-plane/outputSchema :bpmn-process-plane/timeoutMs])
-    (:invariant "A WASM artifact must have exactly one source Kotoba process model and must include both provenance and publication EDN metadata before isPub")
-    (:meaning "governs the compilation and publication pipeline from Kotoba model to deployable WASM binary"))
+    (:required [:bpmn-process-plane/entityId :bpmn-process-plane/activityName :bpmn-process-plane/activityKind :bpmn-process-plane/inputSchemaDigest :bpmn-process-plane/outputSchemaDigest :bpmn-process-plane/isAsync])
+    (:invariant "A BpmnActivityLogEntry may only be created when its parent BpmnProcessInstance has instanceState equal to STARTED; no log entry may be modif")
+    (:meaning "Append-only invariant for activity log entries"))
 
   (class :bpmn-process-plane/WasmEngineArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:bpmn-process-plane/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :bpmn-process-plane/entityId)
-    (:required [:bpmn-process-plane/entityId :bpmn-process-plane/artifactUri :bpmn-process-plane/sourceModelId :bpmn-process-plane/provenanceEdnUri :bpmn-process-plane/publicationEdnUri :bpmn-process-plane/publishedAt :bpmn-process-plane/isPublished])
+    (:required [:bpmn-process-plane/entityId :bpmn-process-plane/artifactDigest :bpmn-process-plane/artifactSizeBytes :bpmn-process-plane/compiledAt :bpmn-process-plane/sourceProvenanceDigest :bpmn-process-plane/isPublished :bpmn-process-plane/publicationDigest])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A compiled WebAssembly artifact (bpmn_process.wasm) produced from a Kotoba process model, with provenance and publication metadata."))
+    (:meaning "A compiled WebAssembly artifact produced from the BPMN process engine, used for execution in the appview plane."))
 
-  (relation :bpmn-process-plane/processDefinitionHasInstances
-    (:from :bpmn-process-plane/BpmnProcessDefinition)
+  (relation :bpmn-process-plane/processInstanceBelongsToDefinition
+    (:from :bpmn-process-plane/BpmnProcessInstance)
+    (:to :bpmn-process-plane/BpmnProcessDefinition)
+    (:foreign-key :bpmn-process-plane/entityId))
+
+  (relation :bpmn-process-plane/activityLogBelongsToInstance
+    (:from :bpmn-process-plane/BpmnActivityLogEntry)
     (:to :bpmn-process-plane/BpmnProcessInstance)
     (:foreign-key :bpmn-process-plane/entityId))
 
-  (relation :bpmn-process-plane/processInstanceHasActivityLogs
-    (:from :bpmn-process-plane/BpmnProcessInstance)
-    (:to :bpmn-process-plane/BpmnActivityLogEntry)
+  (relation :bpmn-process-plane/activityDefinitionBelongsToModel
+    (:from :bpmn-process-plane/KotobaActivityDefinition)
+    (:to :bpmn-process-plane/KotobaProcessModel)
     (:foreign-key :bpmn-process-plane/entityId))
 
-  (relation :bpmn-process-plane/processDefinitionHasKotobaModel
+  (relation :bpmn-process-plane/wasmArtifactCompiledFromModel
+    (:from :bpmn-process-plane/WasmEngineArtifact)
+    (:to :bpmn-process-plane/KotobaProcessModel)
+    (:foreign-key :bpmn-process-plane/entityId))
+
+  (relation :bpmn-process-plane/processDefinitionValidatedByModel
     (:from :bpmn-process-plane/BpmnProcessDefinition)
     (:to :bpmn-process-plane/KotobaProcessModel)
     (:foreign-key :bpmn-process-plane/entityId))
 
-  (relation :bpmn-process-plane/kotobaModelHasActivityDefinitions
-    (:from :bpmn-process-plane/KotobaProcessModel)
-    (:to :bpmn-process-plane/KotobaActivityDefinition)
-    (:foreign-key :bpmn-process-plane/entityId))
+  (cross-relation :bpmn-process-plane/bpmnProcessPlaneToRepositoryAnchor
+    (:from :bpmn-process-plane/BpmnProcessDefinition)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :bpmn-process-plane/repositoryAnchorId))
 
-  (relation :bpmn-process-plane/kotobaModelCompiledToWasm
-    (:from :bpmn-process-plane/KotobaProcessModel)
-    (:to :bpmn-process-plane/WasmEngineArtifact)
-    (:foreign-key :bpmn-process-plane/entityId))
+  (cross-relation :bpmn-process-plane/bpmnProcessPlaneToCanonicalParent
+    (:from :bpmn-process-plane/BpmnProcessDefinition)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :bpmn-process-plane/canonicalTargetId))
 
   (action :bpmn-process-plane/publish-process-definition
     (:target :bpmn-process-plane/BpmnProcessDefinition)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publishes a new BPMN 2.0 process definition to the AT Protocol registry (collection com.etzhayyim.bpmn.process) and sets isActive to true."))
+    (:meaning "Publishes a BPMN process definition to the registry, setting isPublished to true and recording the publishedAt timestamp."))
 
   (action :bpmn-process-plane/start-process-instance
     (:target :bpmn-process-plane/BpmnProcessInstance)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Starts a new process instance from an active process definition, recording the startedBy actor and startedAt timestamp."))
+    (:meaning "Creates a new process instance from a published process definition, initializing state to STARTED and recording startedAt."))
 
   (action :bpmn-process-plane/complete-process-instance
     (:target :bpmn-process-plane/BpmnProcessInstance)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Marks a running process instance as completed, setting completedAt and instanceState to 'completed'."))
-
-  (action :bpmn-process-plane/compile-kotoba-model
-    (:target :bpmn-process-plane/KotobaProcessModel)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Compiles a Kotoba S-form process model to WASM, updating compiledAt and setting isCompiled to true."))
+    (:meaning "Marks a running process instance as completed, setting isCompleted to true and recording completedAt."))
 
   (action :bpmn-process-plane/publish-wasm-artifact
     (:target :bpmn-process-plane/WasmEngineArtifact)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Publishes a compiled WASM artifact to the registry, recording provenance and publication metadata and setting isPublished to true."))
+    (:meaning "Publishes a compiled WASM engine artifact to the registry, setting isPublished to true and recording the publication digest."))
+
+  (action :bpmn-process-plane/compile-kotoba-model
+    (:target :bpmn-process-plane/KotobaProcessModel)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Compiles a Kotoba S-form process model, updating compiledAt, compilationDigest, and isValidated status."))
 
 )

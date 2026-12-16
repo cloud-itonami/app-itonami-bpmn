@@ -18,20 +18,24 @@ import type {
 export namespace BpmnActivityLogEntry {
   export type PropertyKeys =
     | 'activityId'
-    | 'activityState'
     | 'activityType'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
+    | 'eventTimestamp'
     | 'executionMode'
     | 'governanceStatus'
-    | 'occurredAt'
-    | 'payloadJson'
+    | 'isError'
+    | 'ontologyVerificationState'
+    | 'payloadDigest'
+    | 'processInstanceId'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly instance: $SingleLinkAccessor<BpmnProcessInstance>;
+    readonly activityLogEntries: BpmnProcessInstance.ObjectSet;
   }
 
   export interface Props {
@@ -44,15 +48,15 @@ export namespace BpmnActivityLogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'ActivityState'
-     */
-    readonly activityState: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ActivityType'
      */
     readonly activityType: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -74,6 +78,12 @@ export namespace BpmnActivityLogEntry {
     /**
      *   property status: active
      *
+     *   display name: 'EventTimestamp'
+     */
+    readonly eventTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -86,15 +96,33 @@ export namespace BpmnActivityLogEntry {
     /**
      *   property status: active
      *
-     *   display name: 'OccurredAt'
+     *   display name: 'IsError'
      */
-    readonly occurredAt: $PropType['timestamp'] | undefined;
+    readonly isError: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PayloadJson'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly payloadJson: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PayloadDigest'
+     */
+    readonly payloadDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ProcessInstanceId'
+     */
+    readonly processInstanceId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +165,7 @@ export interface BpmnActivityLogEntry extends $ObjectTypeDefinition {
     strictProps: BpmnActivityLogEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BpmnActivityLogEntry';
-    description: 'A single event log entry recording the execution of one activity within a process instance, stored in collection com.etzhayyim.bpmn.activityLog.';
+    description: 'A single event log entry recording the execution of one activity within a process instance.';
     displayName: 'BPMN Activity Log Entry';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface BpmnActivityLogEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      instance: $ObjectMetadata.Link<BpmnProcessInstance, false>;
+      activityLogEntries: $ObjectMetadata.Link<BpmnProcessInstance, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,15 +195,15 @@ export interface BpmnActivityLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActivityState'
-       */
-      activityState: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ActivityType'
        */
       activityType: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,6 +225,12 @@ export interface BpmnActivityLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EventTimestamp'
+       */
+      eventTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -209,15 +243,33 @@ export interface BpmnActivityLogEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OccurredAt'
+       *   display name: 'IsError'
        */
-      occurredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      isError: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PayloadJson'
+       *   display name: 'OntologyVerificationState'
        */
-      payloadJson: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PayloadDigest'
+       */
+      payloadDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ProcessInstanceId'
+       */
+      processInstanceId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

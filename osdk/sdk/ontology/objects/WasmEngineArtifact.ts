@@ -17,31 +17,52 @@ import type {
 
 export namespace WasmEngineArtifact {
   export type PropertyKeys =
-    | 'artifactUri'
+    | 'artifactDigest'
+    | 'artifactSizeBytes'
+    | 'canonicalTargetId'
+    | 'compiledAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
     | 'isPublished'
-    | 'provenanceEdnUri'
-    | 'publicationEdnUri'
-    | 'publishedAt'
-    | 'sourceModelId'
+    | 'ontologyVerificationState'
+    | 'publicationDigest'
+    | 'repositoryAnchorId'
+    | 'sourceProvenanceDigest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceModel: $SingleLinkAccessor<KotobaProcessModel>;
+    readonly compiledArtifacts: KotobaProcessModel.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactUri'
+     *   display name: 'ArtifactDigest'
      */
-    readonly artifactUri: $PropType['string'] | undefined;
+    readonly artifactDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactSizeBytes'
+     */
+    readonly artifactSizeBytes: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompiledAt'
+     */
+    readonly compiledAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -81,27 +102,27 @@ export namespace WasmEngineArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'ProvenanceEdnUri'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly provenanceEdnUri: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublicationEdnUri'
+     *   display name: 'PublicationDigest'
      */
-    readonly publicationEdnUri: $PropType['string'] | undefined;
+    readonly publicationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PublishedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly publishedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceModelId'
+     *   display name: 'SourceProvenanceDigest'
      */
-    readonly sourceModelId: $PropType['string'] | undefined;
+    readonly sourceProvenanceDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface WasmEngineArtifact extends $ObjectTypeDefinition {
     strictProps: WasmEngineArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WasmEngineArtifact';
-    description: 'A compiled WebAssembly artifact (bpmn_process.wasm) produced from a Kotoba process model, with provenance and publication metadata.';
+    description: 'A compiled WebAssembly artifact produced from the BPMN process engine, used for execution in the appview plane.';
     displayName: 'WASM Engine Artifact';
     icon: {
       type: 'blueprint';
@@ -153,13 +174,13 @@ export interface WasmEngineArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceModel: $ObjectMetadata.Link<KotobaProcessModel, false>;
+      compiledArtifacts: $ObjectMetadata.Link<KotobaProcessModel, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,9 +189,27 @@ export interface WasmEngineArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactUri'
+       *   display name: 'ArtifactDigest'
        */
-      artifactUri: $PropertyDef<'string', 'nullable', 'single'>;
+      artifactDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactSizeBytes'
+       */
+      artifactSizeBytes: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompiledAt'
+       */
+      compiledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +249,27 @@ export interface WasmEngineArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ProvenanceEdnUri'
+       *   display name: 'OntologyVerificationState'
        */
-      provenanceEdnUri: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublicationEdnUri'
+       *   display name: 'PublicationDigest'
        */
-      publicationEdnUri: $PropertyDef<'string', 'nullable', 'single'>;
+      publicationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PublishedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceModelId'
+       *   display name: 'SourceProvenanceDigest'
        */
-      sourceModelId: $PropertyDef<'string', 'nullable', 'single'>;
+      sourceProvenanceDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

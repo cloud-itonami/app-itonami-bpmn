@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace startProcessInstance {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    activityCount: {
+      displayName: 'ActivityCount';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     completedAt: {
       displayName: 'CompletedAt';
       multiplicity: false;
@@ -47,14 +59,20 @@ export namespace startProcessInstance {
       nullable: false;
       type: 'string';
     };
-    instanceId: {
-      displayName: 'InstanceId';
+    instanceState: {
+      displayName: 'InstanceState';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    instanceState: {
-      displayName: 'InstanceState';
+    isCompleted: {
+      displayName: 'IsCompleted';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -65,17 +83,17 @@ export namespace startProcessInstance {
       nullable: false;
       type: 'string';
     };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     startedAt: {
       displayName: 'StartedAt';
       multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    startedBy: {
-      displayName: 'StartedBy';
-      multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -92,9 +110,13 @@ export namespace startProcessInstance {
   };
 
   /**
-   * Starts a new process instance from an active process definition, recording the startedBy actor and startedAt timestamp.
+   * Creates a new process instance from a published process definition, initializing state to STARTED and recording startedAt.
    */
   export interface Params {
+    readonly activityCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly completedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
@@ -107,15 +129,17 @@ export namespace startProcessInstance {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly instanceId: ActionParam.PrimitiveType<'string'>;
+    readonly instanceState: ActionParam.PrimitiveType<'string'>;
 
-    readonly instanceState?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isCompleted?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly processDefinitionId: ActionParam.PrimitiveType<'string'>;
 
-    readonly startedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly startedBy: ActionParam.PrimitiveType<'string'>;
+    readonly startedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace startProcessInstance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Starts a new process instance from an active process definition, recording the startedBy actor and startedAt timestamp.
+     * Creates a new process instance from a published process definition, initializing state to STARTED and recording startedAt.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: startProcessInstance.Params,
@@ -140,30 +164,33 @@ export namespace startProcessInstance {
 }
 
 /**
- * Starts a new process instance from an active process definition, recording the startedBy actor and startedAt timestamp.
+ * Creates a new process instance from a published process definition, initializing state to STARTED and recording startedAt.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"integer">} [activityCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [completedAt]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} instanceId
- * @param {ActionParam.PrimitiveType<"string">} [instanceState]
+ * @param {ActionParam.PrimitiveType<"string">} instanceState
+ * @param {ActionParam.PrimitiveType<"boolean">} [isCompleted]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} processDefinitionId
- * @param {ActionParam.PrimitiveType<"timestamp">} [startedAt]
- * @param {ActionParam.PrimitiveType<"string">} startedBy
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} startedAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface startProcessInstance extends ActionDefinition<startProcessInstance.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'startProcessInstance';
-    description: 'Starts a new process instance from an active process definition, recording the startedBy actor and startedAt timestamp.';
+    description: 'Creates a new process instance from a published process definition, initializing state to STARTED and recording startedAt.';
     displayName: 'Start Process Instance';
     modifiedEntities: {
       BpmnProcessInstance: {

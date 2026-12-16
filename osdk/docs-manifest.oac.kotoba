@@ -1,0 +1,102 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-bpmn
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.bpmnprocessplane.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-bpmn")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 15)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 1410)
+    (:md/sha256 "95879abd0c95505abe34e1b460766c69cb5091d18d50c3c59331a06effe67412"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "MIGRATION-TODO.md")
+    (:md/role :doc)
+    (:md/bytes 1037)
+    (:md/sha256 "e9483e21d6effe60a77935d50f05acd9b1806e99222d3852dd39107cb0074345"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 10099)
+    (:md/sha256 "16cd231bd584784b041f3a4cbfea9135ac1f8642e52138b45a30fb2a3747a5a6"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "docs/bpmn-aiueos-dapp.md")
+    (:md/role :doc)
+    (:md/bytes 3045)
+    (:md/sha256 "6a2f57c93645de0cb7a498bd9a7b85869689bbf2a7f2bddec98c0fb2eebb88ad"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "docs/operator-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 13280)
+    (:md/sha256 "3ff348aa5c26b1ec33f680a22fb5068b2dd649d12e89035955cb53395bc29164"))
+
+  (instance :gov/DocumentationArtifact :md/doc-6
+    (:md/path "hermes/README.md")
+    (:md/role :readme)
+    (:md/bytes 2113)
+    (:md/sha256 "595bb87ea51e53dc213e81ffc886157beaacb82f58a116a46101b1ea471b40ce"))
+
+  (instance :gov/DocumentationArtifact :md/doc-7
+    (:md/path "hermes/profiles/industry-ontology-bpmn/SOUL.md")
+    (:md/role :doc)
+    (:md/bytes 2743)
+    (:md/sha256 "1dec2848cda53cc55f0dbabbb849d6fd06c0635112c6ff69d4b7ac924990cac8"))
+
+  (instance :gov/DocumentationArtifact :md/doc-8
+    (:md/path "hermes/profiles/industry-ontology-bpmn/skills/hyakka-knowledge-pipeline/SKILL.md")
+    (:md/role :doc)
+    (:md/bytes 24460)
+    (:md/sha256 "7905e6852037a32468f066b33d4a5b5e72040845186c9bdbda482fc244dd99cc"))
+
+  (instance :gov/DocumentationArtifact :md/doc-9
+    (:md/path "hermes/profiles/industry-ontology-bpmn/skills/hyakka-knowledge-pipeline/references/analysis-article-landing.md")
+    (:md/role :doc)
+    (:md/bytes 5607)
+    (:md/sha256 "95901e85565fed3b377bc536f71f37adb16c13959ff6f7d31f9da47824510afe"))
+
+  (instance :gov/DocumentationArtifact :md/doc-10
+    (:md/path "hermes/profiles/industry-ontology-bpmn/skills/hyakka-knowledge-pipeline/references/government-statistics-sources.md")
+    (:md/role :doc)
+    (:md/bytes 2428)
+    (:md/sha256 "575d260ccf6858c274ad8ba96cbb3e90c72d59a22d1e0d040927a16f8559e37c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-11
+    (:md/path "hermes/profiles/industry-ontology-bpmn/skills/hyakka-knowledge-pipeline/references/kotoba-migration-workflow.md")
+    (:md/role :doc)
+    (:md/bytes 2502)
+    (:md/sha256 "1fc383e79f5d39ac02688e00c20e6f035ad68da289325efe815779f94edbf56d"))
+
+  (instance :gov/DocumentationArtifact :md/doc-12
+    (:md/path "hermes/profiles/industry-ontology-bpmn/skills/hyakka-knowledge-pipeline/references/shoseki-book-seeding.md")
+    (:md/role :doc)
+    (:md/bytes 3718)
+    (:md/sha256 "a443f064590ca707bf5582ba5ed818703b5c1451d2d7886c5860d2cbd1df0253"))
+
+  (instance :gov/DocumentationArtifact :md/doc-13
+    (:md/path "hermes/profiles/industry-ontology-bpmn/skills/hyakka-knowledge-pipeline/references/world-knowledge-source-registration.md")
+    (:md/role :doc)
+    (:md/bytes 7621)
+    (:md/sha256 "b3f37d574f65237a686f3ecff6d346455bd200e54a767724000e623469ecf99b"))
+
+  (instance :gov/DocumentationArtifact :md/doc-14
+    (:md/path "kotoba/README.md")
+    (:md/role :readme)
+    (:md/bytes 5368)
+    (:md/sha256 "55ac21fffa96b15fbf5f9c5307543be4adc23522c377b74eafa706264a0e3086"))
+
+  (instance :gov/DocumentationArtifact :md/doc-15
+    (:md/path "xrpc-adapter/README.md")
+    (:md/role :readme)
+    (:md/bytes 1103)
+    (:md/sha256 "9b90fa516223977e925fef9673d972e5a222a6d44fd19c71580bcb3b707ef89a"))
+
+)
