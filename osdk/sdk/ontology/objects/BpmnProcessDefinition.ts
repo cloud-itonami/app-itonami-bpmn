@@ -3,6 +3,8 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BpmnProcessInstance } from './BpmnProcessInstance.js';
 import type { KotobaProcessModel } from './KotobaProcessModel.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +20,36 @@ import type {
 
 export namespace BpmnProcessDefinition {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
+    | 'isPublished'
+    | 'ontologyVerificationState'
     | 'processId'
     | 'processName'
     | 'processVersion'
+    | 'publishedAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'xmlBlobUri';
+    | 'validationDigest';
 
   export interface Links {
-    readonly instances: BpmnProcessInstance.ObjectSet;
-    readonly kotobaModels: KotobaProcessModel.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly originatingDefinition: $SingleLinkAccessor<BpmnProcessInstance>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly validatedByModels: KotobaProcessModel.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,9 +83,15 @@ export namespace BpmnProcessDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsPublished'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isPublished: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,6 +113,18 @@ export namespace BpmnProcessDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'PublishedAt'
+     */
+    readonly publishedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
@@ -103,12 +134,6 @@ export namespace BpmnProcessDefinition {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'XmlBlobUri'
-     */
-    readonly xmlBlobUri: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +164,7 @@ export interface BpmnProcessDefinition extends $ObjectTypeDefinition {
     strictProps: BpmnProcessDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BpmnProcessDefinition';
-    description: 'A BPMN 2.0 process definition stored as an AT Protocol record in collection com.etzhayyim.bpmn.process.';
+    description: 'A BPMN 2.0 process definition registered in the process plane, containing the abstract workflow model before instantiation.';
     displayName: 'BPMN Process Definition';
     icon: {
       type: 'blueprint';
@@ -148,19 +173,27 @@ export interface BpmnProcessDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      instances: $ObjectMetadata.Link<BpmnProcessInstance, true>;
-      kotobaModels: $ObjectMetadata.Link<KotobaProcessModel, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      originatingDefinition: $ObjectMetadata.Link<BpmnProcessInstance, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      validatedByModels: $ObjectMetadata.Link<KotobaProcessModel, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,9 +227,15 @@ export interface BpmnProcessDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsPublished'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPublished: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,6 +257,18 @@ export interface BpmnProcessDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'PublishedAt'
+       */
+      publishedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
@@ -227,12 +278,6 @@ export interface BpmnProcessDefinition extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'XmlBlobUri'
-       */
-      xmlBlobUri: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.BpmnProcessDefinition';
     status: 'ACTIVE';

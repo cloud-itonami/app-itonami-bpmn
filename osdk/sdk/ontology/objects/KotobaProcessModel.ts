@@ -1,9 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { BpmnProcessDefinition } from './BpmnProcessDefinition.js';
 import type { KotobaActivityDefinition } from './KotobaActivityDefinition.js';
 import type { WasmEngineArtifact } from './WasmEngineArtifact.js';
+import type { BpmnProcessDefinition } from './BpmnProcessDefinition.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,32 +19,41 @@ import type {
 
 export namespace KotobaProcessModel {
   export type PropertyKeys =
-    | 'activityCount'
+    | 'canonicalTargetId'
+    | 'compilationDigest'
     | 'compiledAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isCompiled'
+    | 'isValidated'
     | 'modelName'
-    | 'sourceProcessId'
+    | 'modelVersion'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly activityDefinitions: KotobaActivityDefinition.ObjectSet;
-    readonly sourceDefinition: $SingleLinkAccessor<BpmnProcessDefinition>;
-    readonly wasmArtifacts: WasmEngineArtifact.ObjectSet;
+    readonly parentModel: $SingleLinkAccessor<KotobaActivityDefinition>;
+    readonly sourceModel: $SingleLinkAccessor<WasmEngineArtifact>;
+    readonly validatingModel: $SingleLinkAccessor<BpmnProcessDefinition>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActivityCount'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly activityCount: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompilationDigest'
+     */
+    readonly compilationDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -84,9 +93,9 @@ export namespace KotobaProcessModel {
     /**
      *   property status: active
      *
-     *   display name: 'IsCompiled'
+     *   display name: 'IsValidated'
      */
-    readonly isCompiled: $PropType['boolean'] | undefined;
+    readonly isValidated: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -96,9 +105,21 @@ export namespace KotobaProcessModel {
     /**
      *   property status: active
      *
-     *   display name: 'SourceProcessId'
+     *   display name: 'ModelVersion'
      */
-    readonly sourceProcessId: $PropType['string'] | undefined;
+    readonly modelVersion: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +162,7 @@ export interface KotobaProcessModel extends $ObjectTypeDefinition {
     strictProps: KotobaProcessModel.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaProcessModel';
-    description: 'A Kotoba S-form process model definition that maps BPMN semantics onto the Kotoba activity/process type system (kotoba/src/process.ts).';
+    description: 'A Kotoba S-form process model definition used to compile and validate BPMN workflows through the Kotoba type system.';
     displayName: 'Kotoba Process Model';
     icon: {
       type: 'blueprint';
@@ -150,15 +171,15 @@ export interface KotobaProcessModel extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      activityDefinitions: $ObjectMetadata.Link<KotobaActivityDefinition, true>;
-      sourceDefinition: $ObjectMetadata.Link<BpmnProcessDefinition, false>;
-      wasmArtifacts: $ObjectMetadata.Link<WasmEngineArtifact, true>;
+      parentModel: $ObjectMetadata.Link<KotobaActivityDefinition, false>;
+      sourceModel: $ObjectMetadata.Link<WasmEngineArtifact, false>;
+      validatingModel: $ObjectMetadata.Link<BpmnProcessDefinition, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +188,15 @@ export interface KotobaProcessModel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ActivityCount'
+       *   display name: 'CanonicalTargetId'
        */
-      activityCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompilationDigest'
+       */
+      compilationDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,9 +236,9 @@ export interface KotobaProcessModel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsCompiled'
+       *   display name: 'IsValidated'
        */
-      isCompiled: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isValidated: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -221,9 +248,21 @@ export interface KotobaProcessModel extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SourceProcessId'
+       *   display name: 'ModelVersion'
        */
-      sourceProcessId: $PropertyDef<'string', 'nullable', 'single'>;
+      modelVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

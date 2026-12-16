@@ -14,8 +14,10 @@ export {
   BpmnActivityLogEntry,
   BpmnProcessDefinition,
   BpmnProcessInstance,
+  RepositoryAnchor,
   KotobaActivityDefinition,
   KotobaProcessModel,
+  SekaiShushuDomain,
   WasmEngineArtifact,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

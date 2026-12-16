@@ -11,11 +11,29 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace publishWasmArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactUri: {
-      displayName: 'ArtifactUri';
+    artifactDigest: {
+      displayName: 'ArtifactDigest';
       multiplicity: false;
       nullable: false;
       type: 'string';
+    };
+    artifactSizeBytes: {
+      displayName: 'ArtifactSizeBytes';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    compiledAt: {
+      displayName: 'CompiledAt';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -53,28 +71,28 @@ export namespace publishWasmArtifact {
       nullable: true;
       type: 'boolean';
     };
-    provenanceEdnUri: {
-      displayName: 'ProvenanceEdnUri';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    publicationEdnUri: {
-      displayName: 'PublicationEdnUri';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    publishedAt: {
-      displayName: 'PublishedAt';
+    publicationDigest: {
+      displayName: 'PublicationDigest';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    sourceModelId: {
-      displayName: 'SourceModelId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceProvenanceDigest: {
+      displayName: 'SourceProvenanceDigest';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     updatedAt: {
@@ -92,10 +110,16 @@ export namespace publishWasmArtifact {
   };
 
   /**
-   * Publishes a compiled WASM artifact to the registry, recording provenance and publication metadata and setting isPublished to true.
+   * Publishes a compiled WASM engine artifact to the registry, setting isPublished to true and recording the publication digest.
    */
   export interface Params {
-    readonly artifactUri: ActionParam.PrimitiveType<'string'>;
+    readonly artifactDigest: ActionParam.PrimitiveType<'string'>;
+
+    readonly artifactSizeBytes: ActionParam.PrimitiveType<'integer'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly compiledAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -109,13 +133,13 @@ export namespace publishWasmArtifact {
 
     readonly isPublished?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly provenanceEdnUri: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publicationEdnUri?: ActionParam.PrimitiveType<'string'> | null;
+    readonly publicationDigest?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly publishedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly sourceModelId: ActionParam.PrimitiveType<'string'>;
+    readonly sourceProvenanceDigest?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace publishWasmArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Publishes a compiled WASM artifact to the registry, recording provenance and publication metadata and setting isPublished to true.
+     * Publishes a compiled WASM engine artifact to the registry, setting isPublished to true and recording the publication digest.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: publishWasmArtifact.Params,
@@ -140,30 +164,33 @@ export namespace publishWasmArtifact {
 }
 
 /**
- * Publishes a compiled WASM artifact to the registry, recording provenance and publication metadata and setting isPublished to true.
+ * Publishes a compiled WASM engine artifact to the registry, setting isPublished to true and recording the publication digest.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactUri
+ * @param {ActionParam.PrimitiveType<"string">} artifactDigest
+ * @param {ActionParam.PrimitiveType<"integer">} artifactSizeBytes
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} compiledAt
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} [isPublished]
- * @param {ActionParam.PrimitiveType<"string">} provenanceEdnUri
- * @param {ActionParam.PrimitiveType<"string">} [publicationEdnUri]
- * @param {ActionParam.PrimitiveType<"timestamp">} [publishedAt]
- * @param {ActionParam.PrimitiveType<"string">} sourceModelId
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [publicationDigest]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [sourceProvenanceDigest]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface publishWasmArtifact extends ActionDefinition<publishWasmArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'publishWasmArtifact';
-    description: 'Publishes a compiled WASM artifact to the registry, recording provenance and publication metadata and setting isPublished to true.';
+    description: 'Publishes a compiled WASM engine artifact to the registry, setting isPublished to true and recording the publication digest.';
     displayName: 'Publish WASM Artifact';
     modifiedEntities: {
       WasmEngineArtifact: {

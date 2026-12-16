@@ -18,26 +18,41 @@ import type {
 
 export namespace BpmnProcessInstance {
   export type PropertyKeys =
+    | 'activityCount'
+    | 'canonicalTargetId'
     | 'completedAt'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'instanceId'
     | 'instanceState'
+    | 'isCompleted'
+    | 'ontologyVerificationState'
     | 'processDefinitionId'
+    | 'repositoryAnchorId'
     | 'startedAt'
-    | 'startedBy'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly activityLogs: BpmnActivityLogEntry.ObjectSet;
-    readonly definition: $SingleLinkAccessor<BpmnProcessDefinition>;
+    readonly parentInstance: $SingleLinkAccessor<BpmnActivityLogEntry>;
+    readonly processInstances: BpmnProcessDefinition.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ActivityCount'
+     */
+    readonly activityCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -77,15 +92,21 @@ export namespace BpmnProcessInstance {
     /**
      *   property status: active
      *
-     *   display name: 'InstanceId'
-     */
-    readonly instanceId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'InstanceState'
      */
     readonly instanceState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsCompleted'
+     */
+    readonly isCompleted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -95,15 +116,15 @@ export namespace BpmnProcessInstance {
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedBy'
+     *   display name: 'StartedAt'
      */
-    readonly startedBy: $PropType['string'] | undefined;
+    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface BpmnProcessInstance extends $ObjectTypeDefinition {
     strictProps: BpmnProcessInstance.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BpmnProcessInstance';
-    description: 'A running or completed instance started from a BPMN process definition, stored as an AT Protocol record in collection com.etzhayyim.bpmn.instance.';
+    description: 'A running or completed instance of a BPMN process definition, tracking execution state and lifecycle.';
     displayName: 'BPMN Process Instance';
     icon: {
       type: 'blueprint';
@@ -155,19 +176,31 @@ export interface BpmnProcessInstance extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      activityLogs: $ObjectMetadata.Link<BpmnActivityLogEntry, true>;
-      definition: $ObjectMetadata.Link<BpmnProcessDefinition, false>;
+      parentInstance: $ObjectMetadata.Link<BpmnActivityLogEntry, false>;
+      processInstances: $ObjectMetadata.Link<BpmnProcessDefinition, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ActivityCount'
+       */
+      activityCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,15 +240,21 @@ export interface BpmnProcessInstance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstanceId'
-       */
-      instanceId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'InstanceState'
        */
       instanceState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsCompleted'
+       */
+      isCompleted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -225,15 +264,15 @@ export interface BpmnProcessInstance extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedBy'
+       *   display name: 'StartedAt'
        */
-      startedBy: $PropertyDef<'string', 'nullable', 'single'>;
+      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-bpmn under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,7 +128,7 @@ export const objBpmnProcessDefinition = defineObject({
   apiName: "BpmnProcessDefinition",
   displayName: "BPMN Process Definition",
   pluralDisplayName: "BPMN Process Definitions",
-  description: "A BPMN 2.0 process definition stored as an AT Protocol record in collection com.etzhayyim.bpmn.process.",
+  description: "A BPMN 2.0 process definition registered in the process plane, containing the abstract workflow model before instantiation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -93,12 +137,15 @@ export const objBpmnProcessDefinition = defineObject({
     processId: str(),
     processName: str(),
     processVersion: str(),
-    xmlBlobUri: str(),
-    isActive: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isPublished: bool(),
+    publishedAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,22 +155,25 @@ export const objBpmnProcessInstance = defineObject({
   apiName: "BpmnProcessInstance",
   displayName: "BPMN Process Instance",
   pluralDisplayName: "BPMN Process Instances",
-  description: "A running or completed instance started from a BPMN process definition, stored as an AT Protocol record in collection com.etzhayyim.bpmn.instance.",
+  description: "A running or completed instance of a BPMN process definition, tracking execution state and lifecycle.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    instanceId: str(),
     processDefinitionId: str(),
-    startedBy: str(),
+    instanceState: str(),
     startedAt: ts(),
     completedAt: ts(),
-    instanceState: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    activityCount: int(),
+    isCompleted: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -133,21 +183,25 @@ export const objBpmnActivityLogEntry = defineObject({
   apiName: "BpmnActivityLogEntry",
   displayName: "BPMN Activity Log Entry",
   pluralDisplayName: "BPMN Activity Log Entrys",
-  description: "A single event log entry recording the execution of one activity within a process instance, stored in collection com.etzhayyim.bpmn.activityLog.",
+  description: "A single event log entry recording the execution of one activity within a process instance.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    processInstanceId: str(),
     activityId: str(),
     activityType: str(),
-    activityState: str(),
-    payloadJson: str(),
-    occurredAt: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    eventTimestamp: ts(),
+    payloadDigest: str(),
+    isError: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,21 +211,24 @@ export const objKotobaProcessModel = defineObject({
   apiName: "KotobaProcessModel",
   displayName: "Kotoba Process Model",
   pluralDisplayName: "Kotoba Process Models",
-  description: "A Kotoba S-form process model definition that maps BPMN semantics onto the Kotoba activity/process type system (kotoba/src/process.ts).",
+  description: "A Kotoba S-form process model definition used to compile and validate BPMN workflows through the Kotoba type system.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     modelName: str(),
-    sourceProcessId: str(),
-    activityCount: int(),
+    modelVersion: str(),
     compiledAt: ts(),
-    isCompiled: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    compilationDigest: str(),
+    isValidated: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -181,7 +238,7 @@ export const objKotobaActivityDefinition = defineObject({
   apiName: "KotobaActivityDefinition",
   displayName: "Kotoba Activity Definition",
   pluralDisplayName: "Kotoba Activity Definitions",
-  description: "A Kotoba S-form activity definition representing a single executable step within a Kotoba process model (kotoba/src/activity.ts).",
+  description: "A Kotoba S-form activity definition that maps to a BPMN activity within a process model.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
@@ -189,13 +246,16 @@ export const objKotobaActivityDefinition = defineObject({
     entityId: str(),
     activityName: str(),
     activityKind: str(),
-    inputSchema: str(),
-    outputSchema: str(),
-    timeoutMs: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    inputSchemaDigest: str(),
+    outputSchemaDigest: str(),
+    isAsync: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -205,100 +265,80 @@ export const objWasmEngineArtifact = defineObject({
   apiName: "WasmEngineArtifact",
   displayName: "WASM Engine Artifact",
   pluralDisplayName: "WASM Engine Artifacts",
-  description: "A compiled WebAssembly artifact (bpmn_process.wasm) produced from a Kotoba process model, with provenance and publication metadata.",
+  description: "A compiled WebAssembly artifact produced from the BPMN process engine, used for execution in the appview plane.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    artifactUri: str(),
-    sourceModelId: str(),
-    provenanceEdnUri: str(),
-    publicationEdnUri: str(),
-    publishedAt: ts(),
+    artifactDigest: str(),
+    artifactSizeBytes: int(),
+    compiledAt: ts(),
+    sourceProvenanceDigest: str(),
     isPublished: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    publicationDigest: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkProcessDefinitionHasInstances = defineLink({
-  apiName: "processDefinitionHasInstances",
+export const linkProcessInstanceBelongsToDefinition = defineLink({
+  apiName: "processInstanceBelongsToDefinition",
   one: {
-    object: objBpmnProcessDefinition,
+    object: objBpmnProcessInstance,
     metadata: {
-      apiName: "instances",
-      displayName: "instances",
-      pluralDisplayName: "instances",
+      apiName: "processInstances",
+      displayName: "processInstances",
+      pluralDisplayName: "processInstances",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBpmnProcessInstance,
+    object: objBpmnProcessDefinition,
     metadata: {
-      apiName: "definition",
-      displayName: "definition",
-      pluralDisplayName: "definition",
+      apiName: "originatingDefinition",
+      displayName: "originatingDefinition",
+      pluralDisplayName: "originatingDefinition",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProcessInstanceHasActivityLogs = defineLink({
-  apiName: "processInstanceHasActivityLogs",
+export const linkActivityLogBelongsToInstance = defineLink({
+  apiName: "activityLogBelongsToInstance",
   one: {
-    object: objBpmnProcessInstance,
-    metadata: {
-      apiName: "activityLogs",
-      displayName: "activityLogs",
-      pluralDisplayName: "activityLogs",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
     object: objBpmnActivityLogEntry,
     metadata: {
-      apiName: "instance",
-      displayName: "instance",
-      pluralDisplayName: "instance",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkProcessDefinitionHasKotobaModel = defineLink({
-  apiName: "processDefinitionHasKotobaModel",
-  one: {
-    object: objBpmnProcessDefinition,
-    metadata: {
-      apiName: "kotobaModels",
-      displayName: "kotobaModels",
-      pluralDisplayName: "kotobaModels",
+      apiName: "activityLogEntries",
+      displayName: "activityLogEntries",
+      pluralDisplayName: "activityLogEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objKotobaProcessModel,
+    object: objBpmnProcessInstance,
     metadata: {
-      apiName: "sourceDefinition",
-      displayName: "sourceDefinition",
-      pluralDisplayName: "sourceDefinition",
+      apiName: "parentInstance",
+      displayName: "parentInstance",
+      pluralDisplayName: "parentInstance",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkKotobaModelHasActivityDefinitions = defineLink({
-  apiName: "kotobaModelHasActivityDefinitions",
+export const linkActivityDefinitionBelongsToModel = defineLink({
+  apiName: "activityDefinitionBelongsToModel",
   one: {
-    object: objKotobaProcessModel,
+    object: objKotobaActivityDefinition,
     metadata: {
       apiName: "activityDefinitions",
       displayName: "activityDefinitions",
@@ -307,7 +347,7 @@ export const linkKotobaModelHasActivityDefinitions = defineLink({
     },
   },
   toMany: {
-    object: objKotobaActivityDefinition,
+    object: objKotobaProcessModel,
     metadata: {
       apiName: "parentModel",
       displayName: "parentModel",
@@ -318,19 +358,19 @@ export const linkKotobaModelHasActivityDefinitions = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkKotobaModelCompiledToWasm = defineLink({
-  apiName: "kotobaModelCompiledToWasm",
+export const linkWasmArtifactCompiledFromModel = defineLink({
+  apiName: "wasmArtifactCompiledFromModel",
   one: {
-    object: objKotobaProcessModel,
+    object: objWasmEngineArtifact,
     metadata: {
-      apiName: "wasmArtifacts",
-      displayName: "wasmArtifacts",
-      pluralDisplayName: "wasmArtifacts",
+      apiName: "compiledArtifacts",
+      displayName: "compiledArtifacts",
+      pluralDisplayName: "compiledArtifacts",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objWasmEngineArtifact,
+    object: objKotobaProcessModel,
     metadata: {
       apiName: "sourceModel",
       displayName: "sourceModel",
@@ -341,11 +381,80 @@ export const linkKotobaModelCompiledToWasm = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
+export const linkProcessDefinitionValidatedByModel = defineLink({
+  apiName: "processDefinitionValidatedByModel",
+  one: {
+    object: objBpmnProcessDefinition,
+    metadata: {
+      apiName: "validatedByModels",
+      displayName: "validatedByModels",
+      pluralDisplayName: "validatedByModels",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objKotobaProcessModel,
+    metadata: {
+      apiName: "validatingModel",
+      displayName: "validatingModel",
+      pluralDisplayName: "validatingModel",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "bpmnProcessPlaneToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "bpmnProcessPlaneGovernedRecords",
+      displayName: "bpmnProcessPlaneGovernedRecords",
+      pluralDisplayName: "bpmnProcessPlaneGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBpmnProcessDefinition,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "bpmnProcessPlaneToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "bpmnProcessPlaneDomainItems",
+      displayName: "bpmnProcessPlaneDomainItems",
+      pluralDisplayName: "bpmnProcessPlaneDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objBpmnProcessDefinition,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
 export const actionPublishProcessDefinition = defineCreateObjectAction({
   objectType: objBpmnProcessDefinition,
   apiName: "publish-process-definition",
   displayName: "Publish Process Definition",
-  description: "Publishes a new BPMN 2.0 process definition to the AT Protocol registry (collection com.etzhayyim.bpmn.process) and sets isActive to true.",
+  description: "Publishes a BPMN process definition to the registry, setting isPublished to true and recording the publishedAt timestamp.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
@@ -364,13 +473,13 @@ export const actionStartProcessInstance = defineCreateObjectAction({
   objectType: objBpmnProcessInstance,
   apiName: "start-process-instance",
   displayName: "Start Process Instance",
-  description: "Starts a new process instance from an active process definition, recording the startedBy actor and startedAt timestamp.",
+  description: "Creates a new process instance from a published process definition, initializing state to STARTED and recording startedAt.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    instanceId: reqStr(),
     processDefinitionId: reqStr(),
-    startedBy: reqStr(),
+    instanceState: reqStr(),
+    startedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -383,32 +492,13 @@ export const actionCompleteProcessInstance = defineCreateObjectAction({
   objectType: objBpmnProcessInstance,
   apiName: "complete-process-instance",
   displayName: "Complete Process Instance",
-  description: "Marks a running process instance as completed, setting completedAt and instanceState to 'completed'.",
+  description: "Marks a running process instance as completed, setting isCompleted to true and recording completedAt.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    instanceId: reqStr(),
     processDefinitionId: reqStr(),
-    startedBy: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCompileKotobaModel = defineCreateObjectAction({
-  objectType: objKotobaProcessModel,
-  apiName: "compile-kotoba-model",
-  displayName: "Compile Kotoba Model",
-  description: "Compiles a Kotoba S-form process model to WASM, updating compiledAt and setting isCompiled to true.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    modelName: reqStr(),
-    sourceProcessId: reqStr(),
-    activityCount: reqInt(),
+    instanceState: reqStr(),
+    startedAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -421,13 +511,32 @@ export const actionPublishWasmArtifact = defineCreateObjectAction({
   objectType: objWasmEngineArtifact,
   apiName: "publish-wasm-artifact",
   displayName: "Publish WASM Artifact",
-  description: "Publishes a compiled WASM artifact to the registry, recording provenance and publication metadata and setting isPublished to true.",
+  description: "Publishes a compiled WASM engine artifact to the registry, setting isPublished to true and recording the publication digest.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    artifactUri: reqStr(),
-    sourceModelId: reqStr(),
-    provenanceEdnUri: reqStr(),
+    artifactDigest: reqStr(),
+    artifactSizeBytes: reqInt(),
+    compiledAt: reqTs(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionCompileKotobaModel = defineCreateObjectAction({
+  objectType: objKotobaProcessModel,
+  apiName: "compile-kotoba-model",
+  displayName: "Compile Kotoba Model",
+  description: "Compiles a Kotoba S-form process model, updating compiledAt, compilationDigest, and isValidated status.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    modelName: reqStr(),
+    modelVersion: reqStr(),
+    compiledAt: reqTs(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

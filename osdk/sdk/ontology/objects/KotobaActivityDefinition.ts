@@ -19,19 +19,22 @@ export namespace KotobaActivityDefinition {
   export type PropertyKeys =
     | 'activityKind'
     | 'activityName'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inputSchema'
-    | 'outputSchema'
-    | 'timeoutMs'
+    | 'inputSchemaDigest'
+    | 'isAsync'
+    | 'ontologyVerificationState'
+    | 'outputSchemaDigest'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly parentModel: $SingleLinkAccessor<KotobaProcessModel>;
+    readonly activityDefinitions: KotobaProcessModel.ObjectSet;
   }
 
   export interface Props {
@@ -47,6 +50,12 @@ export namespace KotobaActivityDefinition {
      *   display name: 'ActivityName'
      */
     readonly activityName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +89,33 @@ export namespace KotobaActivityDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'InputSchema'
+     *   display name: 'InputSchemaDigest'
      */
-    readonly inputSchema: $PropType['string'] | undefined;
+    readonly inputSchemaDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OutputSchema'
+     *   display name: 'IsAsync'
      */
-    readonly outputSchema: $PropType['string'] | undefined;
+    readonly isAsync: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TimeoutMs'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly timeoutMs: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OutputSchemaDigest'
+     */
+    readonly outputSchemaDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +158,7 @@ export interface KotobaActivityDefinition extends $ObjectTypeDefinition {
     strictProps: KotobaActivityDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaActivityDefinition';
-    description: 'A Kotoba S-form activity definition representing a single executable step within a Kotoba process model (kotoba/src/activity.ts).';
+    description: 'A Kotoba S-form activity definition that maps to a BPMN activity within a process model.';
     displayName: 'Kotoba Activity Definition';
     icon: {
       type: 'blueprint';
@@ -146,13 +167,13 @@ export interface KotobaActivityDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      parentModel: $ObjectMetadata.Link<KotobaProcessModel, false>;
+      activityDefinitions: $ObjectMetadata.Link<KotobaProcessModel, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,6 +191,12 @@ export interface KotobaActivityDefinition extends $ObjectTypeDefinition {
        *   display name: 'ActivityName'
        */
       activityName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +230,33 @@ export interface KotobaActivityDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InputSchema'
+       *   display name: 'InputSchemaDigest'
        */
-      inputSchema: $PropertyDef<'string', 'nullable', 'single'>;
+      inputSchemaDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OutputSchema'
+       *   display name: 'IsAsync'
        */
-      outputSchema: $PropertyDef<'string', 'nullable', 'single'>;
+      isAsync: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TimeoutMs'
+       *   display name: 'OntologyVerificationState'
        */
-      timeoutMs: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OutputSchemaDigest'
+       */
+      outputSchemaDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
